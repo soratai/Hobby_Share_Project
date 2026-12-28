@@ -1,9 +1,26 @@
+import logging
+from contextlib import asynccontextmanager
+from datetime import datetime
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.core.config import settings
 from app.api.router import api_router
+from app.db.init_db import init_db
+
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # 启动时建表并写入系统分类
+    try:
+        init_db()
+    except Exception:
+        logger.exception("数据库初始化失败，请检查 .env 中的 DATABASE_URL 配置")
+    yield
 
 
 # 创建FastAPI应用实例
@@ -12,7 +29,8 @@ app = FastAPI(
     version=settings.APP_VERSION,
     debug=settings.DEBUG,
     docs_url="/docs" if settings.DEBUG else None,
-    redoc_url="/redoc" if settings.DEBUG else None
+    redoc_url="/redoc" if settings.DEBUG else None,
+    lifespan=lifespan,
 )
 
 # 配置CORS

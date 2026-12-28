@@ -1,0 +1,140 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "轻记工具箱"
+      }
+    },
+    {
+      "path": "pages/plan/index",
+      "style": {
+        "navigationBarTitleText": "每日计划"
+      }
+    },
+    {
+      "path": "pages/plan/goal-edit",
+      "style": {
+        "navigationBarTitleText": "目标"
+      }
+    },
+    {
+      "path": "pages/plan/item-edit",
+      "style": {
+        "navigationBarTitleText": "每日计划"
+      }
+    },
+    {
+      "path": "pages/plan/breakdown",
+      "style": {
+        "navigationBarTitleText": "拆解目标"
+      }
+    },
+    {
+      "path": "pages/ledger/index",
+      "style": {
+        "navigationBarTitleText": "记账本"
+      }
+    },
+    {
+      "path": "pages/ledger/add",
+      "style": {
+        "navigationBarTitleText": "记一笔"
+      }
+    },
+    {
+      "path": "pages/ledger/stats",
+      "style": {
+        "navigationBarTitleText": "收支统计"
+      }
+    },
+    {
+      "path": "pages/ledger/couple",
+      "style": {
+        "navigationBarTitleText": "情侣账本"
+      }
+    },
+    {
+      "path": "pages/travel/index",
+      "style": {
+        "navigationBarTitleText": "旅行"
+      }
+    },
+    {
+      "path": "pages/travel/trip-edit",
+      "style": {
+        "navigationBarTitleText": "记录旅行"
+      }
+    },
+    {
+      "path": "pages/travel/trip-detail",
+      "style": {
+        "navigationBarTitleText": "旅行详情"
+      }
+    },
+    {
+      "path": "pages/travel/wishlist",
+      "style": {
+        "navigationBarTitleText": "愿望清单"
+      }
+    },
+    {
+      "path": "pages/travel/wish-edit",
+      "style": {
+        "navigationBarTitleText": "愿望地点"
+      }
+    },
+    {
+      "path": "pages/mine/index",
+      "style": {
+        "navigationBarTitleText": "我的"
+      }
+    },
+    {
+      "path": "pages/mine/sharing",
+      "style": {
+        "navigationBarTitleText": "共享设置"
+      }
+    },
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationBarTitleText": "登录"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "轻记工具箱",
+    "navigationBarBackgroundColor": "#f4568a",
+    "backgroundColor": "#fff6f9"
+  },
+  "tabBar": {
+    "color": "#9aa0ac",
+    "selectedColor": "#f4568a",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/plan/index",
+        "text": "计划"
+      },
+      {
+        "pagePath": "pages/ledger/index",
+        "text": "记账"
+      },
+      {
+        "pagePath": "pages/travel/index",
+        "text": "旅行"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的"
+      }
+    ]
+  }
+}

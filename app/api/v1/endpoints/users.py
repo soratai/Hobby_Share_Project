@@ -1,7 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException
 from typing import List, Dict, Any
 
+from sqlalchemy.orm import Session
+
 from app.core.dependencies import get_current_user
+from app.db.session import get_db
+from app.models.account import User
 from app.models.response import ResponseModel
 
 router = APIRouter(prefix="/users", tags=["用户管理"])
@@ -21,19 +25,22 @@ async def get_profile(current_user: Dict[str, Any] = Depends(get_current_user)):
 
 
 @router.get("/list", response_model=ResponseModel[List[Dict[str, Any]]])
-async def get_users(current_user: Dict[str, Any] = Depends(get_current_user)):
-    """获取用户列表（需要认证，仅管理员）"""
+async def get_users(
+    current_user: Dict[str, Any] = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """获取用户列表（需要认证，仅管理员），数据来自 PostgreSQL"""
     # 检查权限
     if current_user["role"] != "admin":
         raise HTTPException(
             status_code=403,
             detail="Insufficient permissions"
         )
-    
-    # 返回用户列表
+
+    users = db.query(User).order_by(User.created_at.asc()).all()
     return ResponseModel(
         data=[
-            {"id": "1", "username": "admin", "role": "admin"},
-            {"id": "2", "username": "user1", "role": "user"}
+            {"id": user.id, "username": user.username, "role": user.role}
+            for user in users
         ]
     )

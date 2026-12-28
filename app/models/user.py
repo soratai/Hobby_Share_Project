@@ -25,3 +25,5 @@ class UserInDB(UserBase):
 class UserResponse(UserBase):
     id: str
     created_at: datetime
+    avatar_url: Optional[str] = None
+    nickname: Optional[str] = None

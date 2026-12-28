@@ -1,14 +1,22 @@
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from typing import Optional
+from sqlalchemy.orm import Session
+
 from app.core.security import decode_token
+from app.db.session import get_db
+from app.models.account import User
+from app.services.audit import extract_request_params, record_audit_log
 
 # HTTP Bearer认证方案
 security = HTTPBearer()
 
 
-async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
-    """获取当前用户（依赖注入）"""
+async def get_current_user(
+    request: Request,
+    credentials: HTTPAuthorizationCredentials = Depends(security),
+    db: Session = Depends(get_db),
+):
+    """获取当前用户并记录已认证接口访问日志"""
     token = credentials.credentials
     payload = decode_token(token)
     
@@ -28,14 +36,30 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
             detail="Invalid token payload",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    
-    # 这里可以从数据库获取完整的用户信息
-    # 目前返回简单的用户信息
-    return {
-        "id": user_id,
-        "username": payload.get("username"),
-        "role": payload.get("role", "user")
+
+    # 账号以数据库为准，避免旧令牌继续代表不存在的账号
+    account = db.query(User).filter(User.id == user_id).first()
+    if not account or not account.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="User not found or inactive",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    user = {
+        "id": account.id,
+        "username": account.username,
+        "role": account.role
     }
+    params = await extract_request_params(request)
+    record_audit_log(
+        request=request,
+        user_id=account.id,
+        username=account.username,
+        event_type="api",
+        params=params,
+    )
+    return user
 
 
 async def get_refresh_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
